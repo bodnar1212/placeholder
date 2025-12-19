@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Placeholder Rendering System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .placeholder {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #fff3cd;
+            border: 1px dashed #ffc107;
+            border-radius: 4px;
+            margin: 2px;
+            font-family: monospace;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+        
+        .placeholder.resolved {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .placeholder.loading {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        .placeholder.error {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .log {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+        
+        .log-entry.info {
+            color: #4ec9b0;
+        }
+        
+        .log-entry.success {
+            color: #4ec9b0;
+        }
+        
+        .log-entry.error {
+            color: #f48771;
+        }
+        
+        .category {
+            margin-bottom: 20px;
+        }
+        
+        .category-title {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{hero_title}}</h1>
+        <p class="subtitle">High-Performance HTML Placeholder Rendering System Demo</p>
+        
+        <div class="section">
+            <h2>Fast Placeholders (≤100ms)</h2>
+            <div class="category">
+                <div class="category-title">Fast Values:</div>
+                <span class="placeholder" data-id="fast_1">{{fast_1}}</span>
+                <span class="placeholder" data-id="fast_2">{{fast_2}}</span>
+                <span class="placeholder" data-id="fast_3">{{fast_3}}</span>
+                <span class="placeholder" data-id="fast_4">{{fast_4}}</span>
+                <span class="placeholder" data-id="fast_5">{{fast_5}}</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Medium Placeholders (~500ms)</h2>
+            <div class="category">
+                <div class="category-title">Medium Values:</div>
+                <span class="placeholder" data-id="medium_1">{{medium_1}}</span>
+                <span class="placeholder" data-id="medium_2">{{medium_2}}</span>
+                <span class="placeholder" data-id="medium_3">{{medium_3}}</span>
+                <span class="placeholder" data-id="medium_4">{{medium_4}}</span>
+                <span class="placeholder" data-id="medium_5">{{medium_5}}</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Slow Placeholders (2-3s)</h2>
+            <div class="category">
+                <div class="category-title">Slow Values:</div>
+                <span class="placeholder" data-id="slow_1">{{slow_1}}</span>
+                <span class="placeholder" data-id="slow_2">{{slow_2}}</span>
+                <span class="placeholder" data-id="slow_3">{{slow_3}}</span>
+                <span class="placeholder" data-id="slow_4">{{slow_4}}</span>
+                <span class="placeholder" data-id="slow_5">{{slow_5}}</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Nested Placeholders</h2>
+            <div class="category">
+                <div class="category-title">Greeting (depends on fast_1 and medium_1):</div>
+                <span class="placeholder" data-id="greeting">{{greeting}}</span>
+            </div>
+            <div class="category">
+                <div class="category-title">Deep Nesting:</div>
+                <span class="placeholder" data-id="nested_deep">{{nested_deep}}</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Cycle Detection Test</h2>
+            <div class="category">
+                <div class="category-title">Cyclic Placeholders (should show cycle detection):</div>
+                <span class="placeholder" data-id="cycle_a">{{cycle_a}}</span>
+                <span class="placeholder" data-id="cycle_b">{{cycle_b}}</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Performance Statistics</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">TTFB (Time To First Byte)</div>
+                    <div class="stat-value" id="ttfb">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Placeholders Resolved</div>
+                    <div class="stat-value" id="resolved-count">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Placeholders</div>
+                <div class="stat-value" id="total-count">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Resolution Time</div>
+                    <div class="stat-value" id="resolution-time">-</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Activity Log</h2>
+            <div class="log" id="log"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Inline critical measurement to avoid blocking
+        (function() {
+            if (performance.getEntriesByType) {
+                const nav = performance.getEntriesByType('navigation')[0];
+                if (nav) {
+                    const ttfb = nav.responseStart - nav.requestStart;
+                    document.getElementById('ttfb').textContent = Math.round(ttfb) + 'ms';
+                }
+            }
+        })();
+    </script>
+    <script src="/app.js" defer></script>
+</body>
+</html>
+
